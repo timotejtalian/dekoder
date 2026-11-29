@@ -1,7 +1,8 @@
 import tkinter as tk
+from datetime import datetime
 win = tk.Tk()
 win.title('Digi hodinky')
-canvas = tk.Canvas(win, height = 500, width = 500, bg = 'white')
+canvas = tk.Canvas(win, height = 500, width = 1260, bg = 'white')
 canvas.pack()
 
 class Palicka:
@@ -16,6 +17,7 @@ class Palicka:
         self.canvas.itemconfig(self.id, state = 'hidden')
 
 class Segment:
+
     def __init__(self,canvas,x,y,s,b,color):
         self.sticks = []
         self.sticks.append(Palicka(canvas, x+s,y,b,s,color))
@@ -74,6 +76,29 @@ class Segment:
             self.showall()
             self.sticks[6].off()
 
-segment  = Segment(canvas,100,100,20,80,'green')
-segment.show(9)
+segmenty = []
+for i in range(6):
+    segment = Segment(canvas,100 + (i*160),100,20,80,'green')
+    segmenty.append(segment)
+
+
+def aktualizuj():
+    cas = datetime.now()
+    hodiny = cas.hour
+    minuty = cas.minute
+    sekundy = cas.second
+    cas = str(hodiny).zfill(2) + str(minuty).zfill(2) + str(sekundy).zfill(2)
+
+    for i in range(len(segmenty)):
+        cislo = int(cas[i])
+        segmenty[i].show(cislo)
+
+    win.after(1000, aktualizuj)
+
+canvas.create_oval(407, 207, 413, 213, fill='red')
+canvas.create_oval(407, 287, 413, 293, fill='red')
+canvas.create_oval(727, 207, 733, 213, fill='red')
+canvas.create_oval(727, 287, 733, 293, fill='red')
+
+aktualizuj()
 win.mainloop()
