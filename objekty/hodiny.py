@@ -2,12 +2,12 @@ import tkinter as tk
 from datetime import datetime
 win = tk.Tk()
 win.title('Digi hodinky')
-canvas = tk.Canvas(win, height = 500, width = 1260, bg = 'white')
+canvas = tk.Canvas(win, height = 500, width = 1260, bg = 'black')
 canvas.pack()
 
 class Palicka:
-    def __init__(self, canvas, x, y, dx, dy, color):
-        self.id = canvas.create_rectangle(x,y,x+dx,y+dy, fill = color)
+    def __init__(self, canvas, x, y, dx, dy, color,out):
+        self.id = canvas.create_rectangle(x,y,x+dx,y+dy, fill = color, outline = out)
         self.canvas = canvas
     
     def on(self):
@@ -18,15 +18,15 @@ class Palicka:
 
 class Segment:
 
-    def __init__(self,canvas,x,y,s,b,color):
+    def __init__(self,canvas,x,y,s,b,color,out):
         self.sticks = []
-        self.sticks.append(Palicka(canvas, x+s,y,b,s,color))
-        self.sticks.append(Palicka(canvas, x+s+b,y+s,s,b,color))
-        self.sticks.append(Palicka(canvas, x+s,y+s+b,b,s,color))
-        self.sticks.append(Palicka(canvas, x,y+s,s,b,color))
-        self.sticks.append(Palicka(canvas, x+s+b,y+s+b+s,s,b,color))
-        self.sticks.append(Palicka(canvas, x+s,y+s+s+b+b,b,s,color))
-        self.sticks.append(Palicka(canvas, x,y+s+b+s,s,b,color))
+        self.sticks.append(Palicka(canvas, x+s,y,b,s,color,out))
+        self.sticks.append(Palicka(canvas, x+s+b,y+s,s,b,color,out))
+        self.sticks.append(Palicka(canvas, x+s,y+s+b,b,s,color,out))
+        self.sticks.append(Palicka(canvas, x,y+s,s,b,color,out))
+        self.sticks.append(Palicka(canvas, x+s+b,y+s+b+s,s,b,color,out))
+        self.sticks.append(Palicka(canvas, x+s,y+s+s+b+b,b,s,color,out))
+        self.sticks.append(Palicka(canvas, x,y+s+b+s,s,b,color,out))
         self.canvas = canvas
 
     def showall(self):
@@ -78,7 +78,7 @@ class Segment:
 
 segmenty = []
 for i in range(6):
-    segment = Segment(canvas,100 + (i*160),100,20,80,'green')
+    segment = Segment(canvas,100 + (i*160),100,20,80,'darkkhaki', "blue")
     segmenty.append(segment)
 
 
