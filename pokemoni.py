@@ -112,3 +112,18 @@ for strenght in dzejson:
         for defender in dzejson[strenght][attacker]:
             mia[attacker][defender] = typy[strenght]
 
+
+#for strenght in dzejson:
+#    for attacker in dzejson[strenght]:
+#        if not attacker in mia:
+#            mia[attacker] = {}
+#        for defender in dzejson[strenght][attacker]:
+#            mia[attacker][defender] = typy[strenght]
+
+
+def atack(n1 : int, n2 : int, army : str) -> tuple:
+    zoz_pok = army.split(',')
+    my_army = zoz_pok[:n1:]
+    enemy_army = zoz_pok[n1::]
+    print(my_army, enemy_army)
+atack(2, 2, "Fire,Water,Grass,Electric")
