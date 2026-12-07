@@ -7,7 +7,11 @@ canvas.pack()
 
 class Palicka:
     def __init__(self, canvas, x, y, dx, dy, color,out):
-        self.id = canvas.create_rectangle(x,y,x+dx,y+dy, fill = color, outline = out)
+        
+        if dx > dy:
+            self.id = canvas.create_polygon(x-dy//2, y +dy//2, x,y,x+dx+dy//2,y + dy//2,x+dx,y+dy,x,y+dy,fill = color, outline = out )
+        else:
+            self.id = canvas.create_polygon(x,y,x+dx//2,y-dx//2,x+dx,y,x+dx,y+dy,x+dx//2,y+dy+dx//2,x,y+dy, fill = color, outline = out)
         self.canvas = canvas
     
     def on(self):
@@ -76,11 +80,45 @@ class Segment:
             self.showall()
             self.sticks[6].off()
 
+
+class Watch:
+    def __init__(self, canvas, datetime,x,y,w,h,color,out):
+        self.segments = []
+        self.canvas = canvas
+        self.datetime = datetime
+
+        self.segments.append(Segment(canvas,x,y,w,h,color,out))
+        self.segments[0].show(0)
+
+        self.segments.append(Segment(canvas,x,y,w,h,color,out))
+        self.segments[1].show(0)
+
+        self.segments.append(Segment(canvas,x+2.5*seg,y,w,h,color,out))
+        self.segments[2].show(0)
+
+        self.segments.append(Segment(canvas,x + 3.6*seg,y,w,h,color,out))
+        self.segments[3].show(0)
+
+        self.segments.append(Segment(canvas,x + 5*seg,y+h,w/2,h/2,color,out))
+        self.segments[1].show(0)
+
+        self.segments.append(Segment(canvas,x + 5.6 * seg,y+h,w/2,h/2,color,out))
+        self.segments[1].show(0)
+
+    def run(self):
+        t = str
+
 segmenty = []
 for i in range(6):
-    segment = Segment(canvas,100 + (i*160),100,20,80,'darkkhaki', "blue")
-    segmenty.append(segment)
-
+    if i == 4:
+        segment = Segment(canvas ,100 + (i*160),100,10,40,'darkkhaki', "blue")
+        segmenty.append(segment)
+    elif i == 5:
+        segment = Segment(canvas ,100 + (i*142),100,10,40,'darkkhaki', "blue")
+        segmenty.append(segment)
+    else:
+        segment = Segment(canvas,100 + (i*160),100,20,80,'darkkhaki', "blue")
+        segmenty.append(segment)
 
 def aktualizuj():
     cas = datetime.now()
